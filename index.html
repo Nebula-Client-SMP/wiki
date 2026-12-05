@@ -46,10 +46,6 @@ a.new{color:var(--red)}
 .search{display:flex;flex:0 1 320px;position:relative}
 .search input{width:100%;font:16px var(--sans);padding:7px 10px;border:1px solid var(--line);border-radius:2px;background:var(--page);color:var(--ink)}
 .search input:focus{outline:2px solid var(--link);outline-offset:-1px}
-.navb{display:flex;gap:4px}
-.navb button{font:18px/1 var(--sans);width:40px;height:40px;border:1px solid var(--line);background:var(--page);color:var(--ink);border-radius:2px;cursor:pointer}
-.navb button:hover{background:var(--head)}
-.navb button:focus-visible{outline:2px solid var(--link)}
 .menu{display:none;font:14px var(--sans);padding:7px 12px;min-height:40px;border:1px solid var(--line);background:var(--page);color:var(--ink);border-radius:2px;cursor:pointer}
 .sug{position:absolute;top:100%;left:0;right:0;z-index:5;background:var(--page);border:1px solid var(--line);border-top:0;display:none}
 .sug a{display:block;padding:6px 10px;color:var(--ink);font-size:14px}
@@ -141,7 +137,7 @@ blockquote{margin:8px 0 12px;padding:2px 14px;border-left:3px solid var(--line)}
 <div id="navlist"></div>
 </nav>
 <div class="main">
-<div class="bar"><button class="menu" id="menu" type="button" aria-label="Open navigation">Menu</button><div class="navb"><button type="button" id="back" aria-label="Back" title="Back">&#8592;</button><button type="button" id="fwd" aria-label="Forward" title="Forward">&#8594;</button></div><div class="crumb" id="crumb"></div>
+<div class="bar"><button class="menu" id="menu" type="button" aria-label="Open navigation">Menu</button><div class="crumb" id="crumb"></div>
 <form class="search" id="sform" role="search" autocomplete="off"><input id="q" type="search" placeholder="Search the Nebula SMP Wiki" aria-label="Search the wiki"><div class="sug" id="sug"></div></form></div>
 <article id="art"><noscript>This wiki needs JavaScript to show its pages.</noscript></article>
 <div class="foot" id="foot"></div>
@@ -303,8 +299,8 @@ const route=()=>{const h=decodeURIComponent(location.hash.slice(1));document.bod
  const el=sec&&document.getElementById(sec);if(el)el.scrollIntoView();else window.scrollTo(0,0)};
 addEventListener("hashchange",route);
 document.addEventListener("click",e=>{const a=e.target.closest("a[data-j]");if(a){e.preventDefault();const el=document.getElementById(a.getAttribute("href").slice(1));if(el)el.scrollIntoView({behavior:"smooth"})}});
-$("back").addEventListener("click",()=>history.back());
-$("fwd").addEventListener("click",()=>history.forward());
+
+
 $("menu").addEventListener("click",()=>document.body.classList.toggle("open"));
 $("dim").addEventListener("click",()=>document.body.classList.remove("open"));
 const q=$("q"),sug=$("sug");let hi=-1;
