@@ -283,11 +283,13 @@ const STANDALONE=new Set(["Bricks","Planks","Log","Leaves","Sapling"]);
 const DESC_H=/description|notes?\b|details?|where|when\b|how\b|why|info|tips?\b|explan|meaning|rules?\b|condition|requir|recipe|shape|what\b|behavior|^on |^in |usage|uses?\b|abilit|purpose|change|comment|found|happens|does|looks?\b|sound|spawns?\b|biomes?|effect on|unlock|duration|chance/i;
 const THING_H=/^(names?|items?|mobs?|blocks?|ingredients?|results?|drops?|foods?|tools?|resources?|inputs?|outputs?|loot|prizes?|rewards?|woods?|rocks?|materials?|gadgets?|discs?|music discs?|potions?|villager wants|player receives|template slot|base|addition|fuel|keys?|eggs?|seeds?|crops?|kinds?|armor|weapons?|plants?|flowers?|flower crowns?|ores?|you get|you pay|gives|makes|costs?|item needed|boat|boats|block or item|crown)$/i;
 const IB_THING=/^(mobs?|main mobs|tools?|items?|blocks?|resources?|drops?|loot|ingredients?|structures?|features?|bosses|boss|food|kinds|adds|usable items|breeding|taming|portal block|dyes?|eggs?|crops?|made from|workstation|spawn)$/i;
+// (Alec 2026-12-13) title columns (mission, advancement, event names...) are names, not things: "Bones Beneath the Ice" gets no ice icon
+const TITLE_H=/^(missions?|advancements?|parent|achievements?|events?|titles?|leader titles|member titles|ranks?)$/i;
 const colKind=new WeakMap();
 const isThingCell=td=>{const tb=td.closest("table");if(!tb)return false;
  if(td.closest(".infobox")){const th=td.parentElement.querySelector("th");return !!th&&IB_THING.test(th.textContent.trim())}
  let k=colKind.get(tb);if(!k){const hs=[...tb.querySelectorAll("thead th")].map(h=>h.textContent.trim());const rows=[...tb.querySelectorAll("tbody tr")];
-  k=hs.map((h,i)=>{if(THING_H.test(h))return true;if(i===0)return true;if(DESC_H.test(h))return false;
+  k=hs.map((h,i)=>{if(TITLE_H.test(h))return false;if(THING_H.test(h))return true;if(i===0)return true;if(DESC_H.test(h))return false;
    const L=rows.map(r=>(r.children[i]?r.children[i].textContent:"").length);return L.reduce((a,b)=>a+b,0)/(L.length||1)<=45});colKind.set(tb,k)}
  return !!k[td.cellIndex]};
 const ownText=li=>{let t="";for(const n of li.childNodes){if(n.nodeType===1&&/^(UL|OL)$/.test(n.tagName))continue;t+=n.textContent}return t.trim()};
