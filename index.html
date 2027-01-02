@@ -287,7 +287,7 @@ const IB_THING=/^(mobs?|main mobs|tools?|items?|blocks?|resources?|drops?|loot|i
 // (Alec 2026-12-13) title columns (mission, advancement, event names...) are names, not things: "Bones Beneath the Ice" gets no ice icon
 // (Alec 2026-12-15) "Slot" (Head / Chest / Legs / Feet) is a body slot, not the Chest block
 // (Alec 2027-01-01) columns that list places: "The Nether's basalt deltas" gets no basalt icon
-const TITLE_H=/^(missions?|advancements?|parent|achievements?|events?|titles?|leader titles|member titles|ranks?|games?|game mode|hand|slots?|armor slots?|body parts?|where|worlds?|planets?|biomes?|cave kinds?)$/i;
+const TITLE_H=/^(missions?|advancements?|parent|achievements?|events?|titles?|leader titles|member titles|ranks?|games?|game mode|hand|slots?|armor slots?|body parts?|where|worlds?|planets?|biomes?|cave kinds?|effects?)$/i;
 const colKind=new WeakMap();
 const isThingCell=td=>{const tb=td.closest("table");if(!tb)return false;
  if(td.closest(".infobox")){const th=td.parentElement.querySelector("th");return !!th&&IB_THING.test(th.textContent.trim())}
