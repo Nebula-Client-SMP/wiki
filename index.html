@@ -297,7 +297,7 @@ const isThingCell=td=>{const tb=td.closest("table");if(!tb)return false;
  return !!k[td.cellIndex]};
 const ownText=li=>{let t="";for(const n of li.childNodes){if(n.nodeType===1&&/^(UL|OL)$/.test(n.tagName))continue;t+=n.textContent}return t.trim()};
 const isThingLi=li=>{if(li.closest(".toc,.infobox,table,.trd"))return false;let p=li.parentElement.previousElementSibling;
- if(p&&/^H[2-4]$/.test(p.tagName)&&/see also/i.test(p.textContent))return false;const t=ownText(li);return t.length<=50&&!/[.!?;:]\s+\S/.test(t)&&!/[.!?]$/.test(t)};
+ if(p&&/^H[2-4]$/.test(p.tagName)&&/see also/i.test(p.textContent))return false;if(p&&p.tagName==="P"&&/\bbins:$/.test(p.textContent.trim()))return false;const t=ownText(li);return t.length<=50&&!/[.!?;:]\s+\S/.test(t)&&!/[.!?]$/.test(t)};
 const POOLS={};
 const activatePools=root=>{for(const im of root.querySelectorAll("img[data-pool]")){const p=POOLS[im.dataset.pool];if(!p)continue;im._cyc=p.srcs.map(s=>s||p.srcs[0]);im._names=p.names;im._hrefs=p.hrefs;CYC.add(im)}};
 const iconize=root=>{if(!IRE)return;const cont=[...[...root.querySelectorAll("td")].filter(isThingCell),...[...root.querySelectorAll("li")].filter(isThingLi)];
